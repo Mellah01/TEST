@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Firebase Auth Example</title>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js"></script>
+</head>
+<body>
+  <h2>Sign Up</h2>
+  <input id="email" type="email" placeholder="Email"><br>
+  <input id="password" type="password" placeholder="Password"><br>
+  <button onclick="signUp()">Sign Up</button>
+
+  <h2>Log In</h2>
+  <input id="loginEmail" type="email" placeholder="Email"><br>
+  <input id="loginPassword" type="password" placeholder="Password"><br>
+  <button onclick="logIn()">Log In</button>
+
+  <script>
+    // Your Firebase config
+   const firebaseConfig = {
+    apiKey: "AIzaSyBIVWsztGRJPIaw3zRsoV54gKrWKGMi3OM",
+    authDomain: "snarm-f2bf3.firebaseapp.com",
+    projectId: "snarm-f2bf3",
+    storageBucket: "snarm-f2bf3.firebasestorage.app",
+    messagingSenderId: "323173644062",
+    appId: "1:323173644062:web:87f7825e35c769322e7b0f",
+    measurementId: "G-Q1DMKQHSBT"
+  };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    function signUp() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      auth.createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          alert("User signed up: " + userCredential.user.email);
+        })
+        .catch((error) => {
+          alert(error.message);
+        });
+    }
+
+    function logIn() {
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+      auth.signInWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          alert("User logged in: " + userCredential.user.email);
+        })
+        .catch((error) => {
+          alert(error.message);
+        });
+    }
+  </script>
+</body>
+</html>
